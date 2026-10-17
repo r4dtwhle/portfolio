@@ -1,0 +1,5 @@
+# Files Cloudflare should not serve as part of the site (gitignore syntax).
+.git
+.gitignore
+.assetsignore
+README.md
