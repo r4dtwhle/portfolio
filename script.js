@@ -42,18 +42,97 @@
   else if (wide.addListener) wide.addListener(onWide);
 })();
 
-// Pill filter for the portfolio grid.
+// Asset slots — swap placeholder frames for the images listed in assets/config.js.
+(function () {
+  var assets = window.PORTFOLIO_ASSETS || {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-asset]'), function (frame) {
+    var name = frame.getAttribute('data-asset');
+    var src = assets[name];
+    if (!src) return;
+    var img = new Image();
+    img.className = 'frame-img';
+    img.alt = '';
+    img.decoding = 'async';
+    if (name !== 'hero') img.loading = 'lazy';
+    img.onload = function () { frame.classList.add('has-img'); };
+    img.onerror = function () { frame.removeChild(img); };   // keep the placeholder
+    img.src = src;
+    frame.appendChild(img);
+  });
+})();
+
+// Pill filter for the portfolio grid — fades the whole grid out, swaps, fades back in.
 (function () {
   var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
   var works = Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var grid = document.getElementById('workGrid');
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var timer;
   pills.forEach(function (pill) {
     pill.addEventListener('click', function () {
       pills.forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
       pill.setAttribute('aria-pressed', 'true');
       var f = pill.getAttribute('data-filter');
-      works.forEach(function (w) {
-        w.hidden = !(f === 'all' || w.getAttribute('data-cat') === f);
-      });
+      clearTimeout(timer);
+      if (grid) grid.classList.add('is-fading');
+      timer = setTimeout(function () {
+        works.forEach(function (w) {
+          w.hidden = !(f === 'all' || w.getAttribute('data-cat') === f);
+        });
+        if (grid) {
+          void grid.offsetWidth;
+          grid.classList.remove('is-fading');
+        }
+      }, reduce && reduce.matches ? 0 : 250);
+    });
+  });
+})();
+
+// Scroll reveal — content eases up each time it enters the viewport (replays on scroll back).
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('reveal-ready');
+  var groups = [
+    '.hero-inner > *', '.preview-card', '.stat', '.section-head', '.pills', '.work',
+    '.capabilities-head', '.feature', '.contact .display-xl', '.contact-actions', '.footer'
+  ];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      // Delay goes on only now: set earlier, it would hold the element visible as it's hidden.
+      var delay = entry.target.getAttribute('data-reveal-delay');
+      if (delay) entry.target.style.transitionDelay = delay;
+      entry.target.classList.add('is-visible');
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+  // Re-arm only once fully off-screen, so nothing visibly blinks out at the edge.
+  var reset = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) return;
+      entry.target.classList.remove('is-visible');
+      entry.target.classList.toggle('from-above', entry.boundingClientRect.top < 0);
+      entry.target.style.transitionDelay = '';
+    });
+  }, { threshold: 0 });
+  // Drop the stagger once revealed so later hover transitions aren't delayed.
+  var settle = function (e) {
+    if (e.target !== this || e.propertyName !== 'opacity') return;
+    this.style.transitionDelay = '';
+  };
+  groups.forEach(function (sel) {
+    var counts = [];
+    var parents = [];
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+      var p = parents.indexOf(el.parentNode);
+      if (p < 0) { p = parents.push(el.parentNode) - 1; counts[p] = 0; }
+      var i = counts[p]++;
+      if (sel === '.work') i = i % 3;
+      el.classList.add('reveal');
+      if (i) el.setAttribute('data-reveal-delay', Math.min(i * 80, 240) + 'ms');
+      el.addEventListener('transitionend', settle);
+      io.observe(el);
+      reset.observe(el);
     });
   });
 })();

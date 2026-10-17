@@ -9,7 +9,9 @@ Pure HTML, CSS, and vanilla JavaScript. No build step, no framework, no backend.
 portfolio/
 ├── index.html    # page structure / content
 ├── style.css     # all styling (design tokens + components)
-├── script.js     # interactions (nav scroll, filter, copy email)
+├── script.js     # interactions (nav, mobile menu, filter, reveal, copy email)
+├── assets/
+│   └── config.js # image paths for every slot — edit this to swap imagery
 └── README.md
 ```
 
@@ -35,20 +37,24 @@ npx serve .
 
 ## Replacing the placeholder images
 
-Every image area is a grainy monochrome placeholder with a `.frame` class and an
-`ASSET-xx` label showing the recommended size. To use real photos:
+All imagery is controlled from one file: **`assets/config.js`**.
 
-1. Add your `.webp` files (e.g. an `assets/` folder).
-2. Replace the `<div class="frame …">` blocks with `<img>` (or set a real
-   `background-image` on `.frame`).
+1. Put your images in the `assets/` folder (`.webp` or `.jpg` recommended).
+2. In `assets/config.js`, set the path for each slot, e.g. `'hero': 'assets/hero.webp'`.
+3. Save and hard-refresh the browser (Ctrl+F5).
 
-| Code | Where | Recommended size |
+Empty slots (`''`) keep the grainy placeholder, and so does a path that fails to
+load. Images are cropped to fit their frame (`object-fit: cover`) and fade in once
+loaded; every image except the hero is lazy-loaded.
+
+| Slot(s) in `config.js` | Where | Recommended size |
 |------|-------|------------------|
-| ASSET-01 | Hero background | 2560×1440 (16:9) |
-| ASSET-02 | 3 hero preview cards | 800×500 (16:10) |
-| ASSET-03 | Portfolio grid (9) | 1200×900 (4:3) |
-| ASSET-04 | Capability cards (4) | 800×1000 (4:5) |
-| ASSET-05 | About portrait | 1000×1250 (4:5) |
+| `hero` | Hero background | 2560×1440 (16:9) |
+| `preview-*` (3) | Hero preview cards | 800×500 (16:10) |
+| `work-*` (9) | Portfolio grid | 1200×900 (4:3) |
+| `feature-*` (4) | Capability cards | 800×1000 (4:5) |
+
+Each slot matches a `data-asset="…"` attribute on a `.frame` in `index.html`.
 
 ## Customize
 

@@ -29,6 +29,11 @@
   --r-card: 8px;
   --r-pill: 100px;
 
+  /* Motion — long, soft deceleration for scroll reveals */
+  --reveal-dur:   1.1s;
+  --reveal-ease:  cubic-bezier(.33,1,.68,1);   /* ease-out cubic: no snap at the start */
+  --reveal-shift: 20px;
+
   color-scheme: light;
 }
 
@@ -163,6 +168,16 @@ img { max-width: 100%; display: block; }
   background-blend-mode: normal, normal, overlay, overlay;
   background-size: cover, cover, 300px 300px, 120px 120px;
 }
+/* Real imagery from assets/config.js sits over the placeholder and fades in once loaded. */
+.frame-img {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.frame.has-img .frame-img { opacity: 1; }
+.frame.has-img .frame-tag { display: none; }
 .frame-tag {
   position: absolute;
   left: 12px; bottom: 10px;
@@ -198,11 +213,10 @@ img { max-width: 100%; display: block; }
   height: 68px;
 }
 .brand {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center;
   color: var(--paper);
   font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
 }
-.brand svg { display: block; }
 .nav-menu {
   display: flex; gap: 28px;
   position: absolute; left: 50%; transform: translateX(-50%);
@@ -223,6 +237,7 @@ img { max-width: 100%; display: block; }
 .nav-cta {
   padding: 12px 24px;
   font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em;
+  white-space: nowrap;
   background: var(--paper); color: var(--obsidian);
   border: 1px solid var(--paper);
   border-radius: var(--r-btn);
@@ -307,7 +322,9 @@ html.menu-lock { overflow: hidden; }
 .preview-pill {
   position: absolute; top: 12px; left: 12px; z-index: 2;
   padding: 4px 10px;
+  max-width: calc(100% - 24px);
   font-size: 12px; font-weight: 500; letter-spacing: 0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;   /* one line, like desktop */
   color: var(--obsidian);
   background: var(--tag);
   border-radius: var(--r-pill);
@@ -378,10 +395,11 @@ html.menu-lock { overflow: hidden; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  transition: opacity .25s ease, transform .25s ease;
 }
+.work-grid.is-fading { opacity: 0; transform: translateY(8px); }
 .work {
   display: flex; flex-direction: column; gap: 16px;
-  transition: opacity .35s ease, transform .35s ease;
 }
 .work[hidden] { display: none; }
 .work-media {
@@ -503,6 +521,32 @@ html.menu-lock { overflow: hidden; }
 .copyright { font-size: 12px; color: var(--slate); font-variant-numeric: tabular-nums; }
 
 /* ============================================================
+   MOTION — scroll reveal (only armed by JS; no-JS / reduced motion stay static)
+   ============================================================ */
+/* Hidden state applies instantly; only the way in is animated, so already-painted
+   content never fades out when JS arms the reveal. */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+}
+/* Scrolling back up: content re-enters from the top, so it settles downward. */
+.reveal-ready .reveal.from-above { transform: translateY(calc(var(--reveal-shift) * -1)); }
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--reveal-dur) ease, transform var(--reveal-dur) var(--reveal-ease);
+}
+.reveal-ready .btn.reveal.is-visible {   /* keep the button's own hover transitions */
+  transition: opacity var(--reveal-dur) ease, transform var(--reveal-dur) var(--reveal-ease),
+              background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+/* Anchor links glide instead of jumping (skipped under reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 900px) {
@@ -536,16 +580,31 @@ html.menu-lock { overflow: hidden; }
   .work-grid { grid-template-columns: repeat(2, 1fr); }
   .stats { grid-template-columns: 1fr; gap: 48px; text-align: left; padding-top: 110px; }
   .hero-previews { bottom: -40px; gap: 12px; }
+  /* Cards are too small for an overlaid tag — the label moves under the image. */
+  .preview-card {
+    aspect-ratio: auto; overflow: visible; border-radius: 0;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  }
+  .preview-card .frame {
+    position: relative; inset: auto;
+    width: 100%; aspect-ratio: 16 / 10;
+    border-radius: var(--r-card);
+  }
+  .preview-pill { position: static; max-width: 100%; }
 }
 @media (max-width: 480px) {
   .work-grid { grid-template-columns: 1fr; }
   .feature-grid { grid-template-columns: 1fr; }
-  .nav-right { gap: 12px; }
+  .nav { gap: 12px; }
+  .brand { font-size: 14px; }
+  .nav-right { gap: 8px; }
   .nav-right .nav-link { display: none; }
-  .nav-cta { padding: 10px 16px; }
+  .nav-cta { padding: 9px 10px; font-size: 11px; }
+  .nav-toggle { margin-right: -10px; }   /* hit area overhangs; the bars line up with the gutter */
   .hero-inner { padding-bottom: 120px; }
-  .hero-previews { grid-template-columns: repeat(3, 1fr); bottom: -28px; }
-  .preview-pill { font-size: 10px; padding: 3px 7px; }
+  .hero-previews { grid-template-columns: repeat(3, minmax(0, 1fr)); bottom: -28px; }   /* equal cards, whatever the label */
+  .preview-card { gap: 6px; }
+  .preview-pill { font-size: 10px; line-height: 1.25; padding: 2px 7px; white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
