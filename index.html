@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Monochrome Portfolio — Arden Vale</title>
+  <meta name="description" content="Cinematic monochrome portfolio — product &amp; brand design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Arden Vale — home">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2 L22 20 H2 Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12 9 L17 20 H7 Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+    Arden&nbsp;Vale
+  </a>
+  <nav class="nav-menu" id="navMenu" aria-label="Primary">
+    <a href="#work">Works</a>
+    <a href="#capabilities">Expertise</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-link" href="#contact">Resume</a>
+    <a class="nav-cta" href="#contact">Let's Talk</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div class="frame" aria-hidden="true"><span class="frame-tag">ASSET-01 · HERO 2560×1440 · 16:9</span></div>
+    <div class="hero-inner">
+      <p class="eyebrow" style="color:rgba(255,255,255,.7)">Product &amp; Brand Designer</p>
+      <h1 class="display">Crafting digital experiences with precision.</h1>
+      <a class="btn btn-ghost" href="#work">View Selected Works</a>
+      <p class="hero-caption">Available for freelance &amp; collaborations — 2026</p>
+    </div>
+
+    <div class="hero-previews" aria-label="Featured projects">
+      <a class="preview-card" href="#work">
+        <div class="frame v2" aria-hidden="true"><span class="frame-tag">ASSET-02a · 800×500</span></div>
+        <span class="preview-pill">Web Design</span>
+      </a>
+      <a class="preview-card" href="#work">
+        <div class="frame v3" aria-hidden="true"><span class="frame-tag">ASSET-02b · 800×500</span></div>
+        <span class="preview-pill">Mobile</span>
+      </a>
+      <a class="preview-card" href="#work">
+        <div class="frame" aria-hidden="true"><span class="frame-tag">ASSET-02c · 800×500</span></div>
+        <span class="preview-pill">Branding</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================= STATS ======================= -->
+  <section class="band-dark" aria-label="Career statistics">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">8<sup>+</sup></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60<sup>+</sup></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100<sup>%</sup></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PORTFOLIO ======================= -->
+  <section class="section" id="work">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2 class="display-xl">Selected Works</h2>
+        <p class="sub lead">A decade of interfaces, systems and identities — built on restraint, legible hierarchy, and work that lets the content lead.</p>
+      </div>
+
+      <div class="pills" role="group" aria-label="Filter works by category">
+        <button class="pill" data-filter="all" aria-pressed="true">All Works</button>
+        <button class="pill" data-filter="web" aria-pressed="false">Web Design</button>
+        <button class="pill" data-filter="systems" aria-pressed="false">Design Systems</button>
+        <button class="pill" data-filter="mobile" aria-pressed="false">Mobile Apps</button>
+        <button class="pill" data-filter="branding" aria-pressed="false">Branding</button>
+        <button class="pill" data-filter="editorial" aria-pressed="false">Editorial</button>
+      </div>
+
+      <div class="work-grid" id="workGrid">
+        <article class="work" data-cat="web">
+          <div class="work-media"><div class="frame" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Meridian — Banking Dashboard</h3>
+          <p class="work-meta">Web Design <span class="dot">·</span> Lead UX <span class="dot">·</span> <span class="tnum">2025</span></p>
+        </article>
+        <article class="work" data-cat="systems">
+          <div class="work-media"><div class="frame v2" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Helios Design System</h3>
+          <p class="work-meta">Design Systems <span class="dot">·</span> Architecture <span class="dot">·</span> <span class="tnum">2025</span></p>
+        </article>
+        <article class="work" data-cat="mobile">
+          <div class="work-media"><div class="frame v3" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Pulse — Health Companion</h3>
+          <p class="work-meta">Mobile Apps <span class="dot">·</span> Product Design <span class="dot">·</span> <span class="tnum">2024</span></p>
+        </article>
+        <article class="work" data-cat="branding">
+          <div class="work-media"><div class="frame v2" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Verdant Coffee Roasters</h3>
+          <p class="work-meta">Branding <span class="dot">·</span> Identity <span class="dot">·</span> <span class="tnum">2024</span></p>
+        </article>
+        <article class="work" data-cat="web">
+          <div class="work-media"><div class="frame v3" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Atlas — Travel Platform</h3>
+          <p class="work-meta">Web Design <span class="dot">·</span> UI/UX <span class="dot">·</span> <span class="tnum">2024</span></p>
+        </article>
+        <article class="work" data-cat="editorial">
+          <div class="work-media"><div class="frame" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Issue Nº7 — Print Feature</h3>
+          <p class="work-meta">Editorial <span class="dot">·</span> Art Direction <span class="dot">·</span> <span class="tnum">2023</span></p>
+        </article>
+        <article class="work" data-cat="systems">
+          <div class="work-media"><div class="frame v3" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Orbit — Token Pipeline</h3>
+          <p class="work-meta">Design Systems <span class="dot">·</span> Tokens <span class="dot">·</span> <span class="tnum">2023</span></p>
+        </article>
+        <article class="work" data-cat="mobile">
+          <div class="work-media"><div class="frame" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Transit Go — Mobility App</h3>
+          <p class="work-meta">Mobile Apps <span class="dot">·</span> Interaction <span class="dot">·</span> <span class="tnum">2023</span></p>
+        </article>
+        <article class="work" data-cat="branding">
+          <div class="work-media"><div class="frame v2" aria-hidden="true"><span class="frame-tag">ASSET-03 · 1200×900</span></div></div>
+          <h3 class="work-title">Lumen — Retail Identity</h3>
+          <p class="work-meta">Branding <span class="dot">·</span> Direction <span class="dot">·</span> <span class="tnum">2022</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CAPABILITIES ======================= -->
+  <section class="band-dark section" id="capabilities">
+    <div class="section-inner">
+      <div class="capabilities-head">
+        <h2 class="display-xl" style="color:var(--paper)">Capabilities &amp; Expertise</h2>
+        <p class="editorial">Four disciplines, <em>one considered process</em> — from the first wireframe to the shipped, living interface.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="frame v2" aria-hidden="true"></div>
+          <div class="feature-body">
+            <span class="feature-num">01</span>
+            <h3 class="feature-title">UI/UX Architecture</h3>
+            <p class="feature-desc">Information structure, flows and interaction models that stay legible as products scale.</p>
+          </div>
+          <span class="feature-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 L12 4 M12 4 H5 M12 4 V11" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </article>
+        <article class="feature">
+          <div class="frame v3" aria-hidden="true"></div>
+          <div class="feature-body">
+            <span class="feature-num">02</span>
+            <h3 class="feature-title">Frontend Engineering</h3>
+            <p class="feature-desc">Accessible, performant interfaces in HTML, CSS and React — design intent preserved in code.</p>
+          </div>
+          <span class="feature-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 L12 4 M12 4 H5 M12 4 V11" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </article>
+        <article class="feature">
+          <div class="frame" aria-hidden="true"></div>
+          <div class="feature-body">
+            <span class="feature-num">03</span>
+            <h3 class="feature-title">Brand Identity</h3>
+            <p class="feature-desc">Marks, type systems and guidelines that read with the same restraint across every surface.</p>
+          </div>
+          <span class="feature-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 L12 4 M12 4 H5 M12 4 V11" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </article>
+        <article class="feature">
+          <div class="frame v2" aria-hidden="true"></div>
+          <div class="feature-body">
+            <span class="feature-num">04</span>
+            <h3 class="feature-title">Creative Direction</h3>
+            <p class="feature-desc">Holding the thread across teams so a product feels authored, not assembled.</p>
+          </div>
+          <span class="feature-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 L12 4 M12 4 H5 M12 4 V11" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ABOUT ======================= -->
+  <section class="section" id="about">
+    <div class="section-inner" style="max-width:920px">
+      <div class="section-head">
+        <p class="eyebrow">Design Philosophy</p>
+        <p class="editorial" style="font-size:clamp(22px,4vw,34px);line-height:1.25;max-width:22ch">
+          “The strongest interface is the one you stop noticing — restraint is the feature.”
+        </p>
+        <p class="sub lead" style="max-width:560px">
+          I design and build digital products with a cinematic, monochrome sensibility: scale and contrast carry the hierarchy, and the work itself supplies the color. Previously in-house at two product studios, now independent and selective about what I take on.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT / FOOTER ======================= -->
+  <div class="gradient-strip" aria-hidden="true"></div>
+  <section class="band-dark section" id="contact">
+    <div class="section-inner contact">
+      <h2 class="display-xl">Have an idea? Let's make it real.</h2>
+      <div class="contact-actions">
+        <div class="email-row">
+          <span class="email-addr" id="email">hello@ardenvale.studio</span>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+          <span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span>
+        </div>
+        <a class="btn btn-ghost" href="mailto:hello@ardenvale.studio?subject=Project%20enquiry">Start a Project</a>
+      </div>
+
+      <footer class="footer">
+        <nav class="social" aria-label="Social links">
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a>
+          <a href="https://behance.net" target="_blank" rel="noopener">Behance</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+        <p class="copyright">© <span class="tnum">2026</span> Arden Vale. All rights reserved.</p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

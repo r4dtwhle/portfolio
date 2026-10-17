@@ -1,0 +1,7 @@
+# Claude Code worktrees & local settings
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
